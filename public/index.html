@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070f" />
+  <title>GhostChat - Chat freely!</title>
+  <meta name="description" content="Chat freely, in real time." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GhostChat" />
+  <meta property="og:title" content="GhostChat - Chat freely!" />
+  <meta property="og:description" content="Chat freely, in real time." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GhostChat - Chat freely!" />
+  <meta name="twitter:description" content="Chat freely, in real time." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%237cf5d0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M12 2C7.6 2 4 5.5 4 10v10.5c0 .6.7.9 1.1.5l1.9-1.8 2 1.9c.4.4 1 .4 1.4 0L12 19.3l1.6 1.8c.4.4 1 .4 1.4 0l2-1.9 1.9 1.8c.4.4 1.1.1 1.1-.5V10c0-4.5-3.6-8-8-8z'/%3E%3Ccircle cx='9' cy='10.5' r='1.5' fill='%2307070f'/%3E%3Ccircle cx='15' cy='10.5' r='1.5' fill='%2307070f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- shared ghost sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ghost" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C7.6 2 4 5.5 4 10v10.5c0 .6.7.9 1.1.5l1.9-1.8 2 1.9c.4.4 1 .4 1.4 0L12 19.3l1.6 1.8c.4.4 1 .4 1.4 0l2-1.9 1.9 1.8c.4.4 1.1.1 1.1-.5V10c0-4.5-3.6-8-8-8z"/>
+      <circle cx="9" cy="10.5" r="1.5" fill="var(--eye, #0a0a18)"/>
+      <circle cx="15" cy="10.5" r="1.5" fill="var(--eye, #0a0a18)"/>
+    </symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- ============ LANDING ============ -->
+  <main id="landing" class="landing">
+    <div class="drifters" aria-hidden="true">
+      <svg class="drift d1"><use href="#ghost"/></svg>
+      <svg class="drift d2"><use href="#ghost"/></svg>
+      <svg class="drift d3"><use href="#ghost"/></svg>
+    </div>
+
+    <section class="landing-card glass">
+      <div class="mascot" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="mascot-svg">
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7cf5d0"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#mg)" d="M12 2C7.6 2 4 5.5 4 10v10.5c0 .6.7.9 1.1.5l1.9-1.8 2 1.9c.4.4 1 .4 1.4 0L12 19.3l1.6 1.8c.4.4 1 .4 1.4 0l2-1.9 1.9 1.8c.4.4 1.1.1 1.1-.5V10c0-4.5-3.6-8-8-8z"/>
+          <g class="eyes"><ellipse cx="9" cy="10.5" rx="1.4" ry="1.7" fill="#0a0a18"/><ellipse cx="15" cy="10.5" rx="1.4" ry="1.7" fill="#0a0a18"/></g>
+          <ellipse cx="12" cy="14.2" rx="1.1" ry="0.8" fill="#0a0a18" opacity=".8"/>
+        </svg>
+        <div class="mascot-shadow"></div>
+      </div>
+
+      <h1 class="logo-text"><span>Ghost</span><b>Chat</b></h1>
+      <p class="tagline">Your classroom. Your network. Your conversation.</p>
+
+      <h2 class="section-label">Choose your identity</h2>
+      <div class="mode-grid" role="radiogroup" aria-label="Identity mode">
+        <button class="mode-card active" data-mode="name" role="radio" aria-checked="true">
+          <span class="mode-emoji">👤</span>
+          <strong>NAME MODE</strong>
+          <small>Chat using your name</small>
+        </button>
+        <button class="mode-card" data-mode="anon" role="radio" aria-checked="false">
+          <span class="mode-emoji"><svg class="ghost-ico"><use href="#ghost"/></svg></span>
+          <strong>ANONYMOUS MODE</strong>
+          <small>Chat without revealing your identity</small>
+        </button>
+      </div>
+
+      <label class="field-label" for="displayName">Display name</label>
+      <div class="input-wrap">
+        <input id="displayName" class="text-input" type="text" maxlength="24" placeholder="e.g. Afs" autocomplete="off" />
+        <button id="rerollBtn" class="reroll hidden" type="button" title="Roll a new number" aria-label="Roll a new anonymous number">🎲</button>
+      </div>
+      <p id="landingHint" class="hint">Your name is visible to everyone in the room.</p>
+      <p id="landingError" class="form-error" role="alert"></p>
+
+      <button id="enterBtn" class="btn-primary"><span>ENTER CLASSROOM</span></button>
+      <p class="fine-print">No accounts. No passwords. Your IP address is never shown to anyone.</p>
+      <button id="adminLink" class="admin-link" type="button">🔐 Admin</button>
+      <p id="adminBadge" class="admin-badge hidden">🛡️ Admin unlocked — choose how you want to join</p>
+    </section>
+  </main>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app hidden">
+    <header class="topbar glass">
+      <div class="topbar-left">
+        <button id="menuBtn" class="icon-btn only-mobile" aria-label="Toggle sidebar">☰</button>
+        <svg class="brand-ghost"><use href="#ghost"/></svg>
+        <div class="brand">
+          <span class="brand-name"><span>Ghost</span><b>Chat</b></span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="adminBtn" class="pill-btn admin-only" title="Admin panel">🛡️ <span class="hide-xs">Admin</span></button>
+        <button id="confBtn" class="pill-btn" title="Confession Wall">🕶️ <span class="hide-xs">Confession Wall</span></button>
+        <button id="aboutBtn" class="pill-btn" title="About GhostChat">ℹ️ <span class="hide-xs">About</span></button>
+        <div class="online-pill" title="Users online">
+          <span id="connDot" class="dot"></span>
+          <span id="onlineCount">0 ONLINE</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div id="backdrop" class="backdrop"></div>
+      <aside id="sidebar" class="sidebar glass">
+        <section>
+          <h3 class="side-title">ONLINE NOW <span id="sideCount" class="count-badge">0</span></h3>
+          <ul id="userList" class="user-list"></ul>
+        </section>
+
+        <section class="status-panel">
+          <h3 class="side-title">📡 CLASSROOM STATUS</h3>
+          <ul class="status-list">
+            <li id="stConn">🟢 Connected</li>
+            <li id="stOnline">👥 0 online</li>
+            <li id="stMsgs">💬 0 messages</li>
+          </ul>
+        </section>
+
+        <button id="confSide" class="wall-teaser">
+          <span class="wall-ico">🕶️</span>
+          <span><strong>Confession Wall</strong><small>Say it. Nobody will know it was you.</small></span>
+        </button>
+
+        <button id="leaveBtn" class="btn-ghost">Leave classroom</button>
+      </aside>
+
+      <section class="chat">
+        <div id="messages" class="messages" aria-live="polite">
+          <div id="empty" class="empty">
+            <svg class="empty-ghost"><use href="#ghost"/></svg>
+            <div class="empty-emoji">💬</div>
+            <p><strong>No conversations yet.</strong></p>
+            <p>Be the first to say something.</p>
+          </div>
+        </div>
+        <button id="jumpBtn" class="jump-btn hidden">↓ New messages</button>
+        <div id="typing" class="typing" aria-live="polite"></div>
+
+        <div id="lockBanner" class="lock-banner hidden">🔒 Chat is locked by an admin — only admins can send messages.</div>
+        <div id="replyBar" class="reply-bar glass hidden">
+          <span class="reply-bar-text"><small id="replyWho"></small><span id="replySnippet"></span></span>
+          <button type="button" id="replyCancel" class="icon-btn" aria-label="Cancel reply">✕</button>
+        </div>
+        <ul id="mentionList" class="mention-list glass hidden" role="listbox"></ul>
+        <form id="composer" class="composer glass" autocomplete="off">
+          <div class="emoji-wrap">
+            <button type="button" id="emojiBtn" class="icon-btn" aria-label="Emoji picker">😊</button>
+            <div id="emojiPicker" class="emoji-picker glass hidden"></div>
+          </div>
+          <button type="button" id="attachBtn" class="icon-btn" aria-label="Share a file" title="Share a file (max 10 MB)">📎</button>
+          <input type="file" id="fileInput" class="hidden" />
+          <textarea id="input" rows="1" placeholder="Message the classroom…" maxlength="500"></textarea>
+          <span id="charCount" class="char-count"></span>
+          <button type="submit" class="send-btn" aria-label="Send">➤</button>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- ============ CONFESSION WALL ============ -->
+  <div id="confModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confTitle">
+    <div class="modal-card glass wide">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <h2 id="confTitle">🕶️ CONFESSION WALL</h2>
+      <p class="muted">Totally anonymous — nobody (not even the server) records who wrote what. Keep it fun and classroom-friendly.</p>
+      <form id="confForm" class="conf-form">
+        <textarea id="confInput" rows="2" maxlength="280" placeholder="I haven't understood anything in this AI class…"></textarea>
+        <div class="conf-row">
+          <span id="confCount" class="char-count">0 / 280</span>
+          <button class="btn-primary small" type="submit"><span>Post anonymously</span></button>
+        </div>
+      </form>
+      <div id="confList" class="conf-list">
+        <p id="confEmpty" class="conf-empty">👻 The wall is empty. Be the first to confess.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div id="aboutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-card glass">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <svg class="about-ghost"><use href="#ghost"/></svg>
+      <h2 id="aboutTitle">About GhostChat</h2>
+      <p>GhostChat is a real-time classroom communication platform designed to work over a local network (LAN). It needs no internet, no accounts and no database — everyone on the same Wi-Fi joins through the host computer and chats instantly.</p>
+      <ul class="about-list">
+        <li>⚡ Real-time messaging powered by <b>Socket.IO</b></li>
+        <li>👻 Name Mode &amp; Anonymous Mode identities</li>
+        <li>🕶️ Anonymous Confession Wall with reactions</li>
+        <li>🔒 Messages are sanitized, length-limited and kept in memory only</li>
+      </ul>
+      <p class="muted">Built with HTML, CSS, vanilla JavaScript, Node.js &amp; Express.</p>
+    </div>
+  </div>
+
+  <!-- ============ ADMIN LOGIN ============ -->
+  <div id="adminLogin" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <form id="adminLoginForm" class="modal-card glass" autocomplete="off">
+      <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
+      <h2 id="adminLoginTitle">🔐 Admin login</h2>
+      <p class="muted">Moderators only. You can then join as yourself or anonymously.</p>
+      <input id="adminUser" class="text-input" type="text" placeholder="Username" autocomplete="off" />
+      <input id="adminPass" class="text-input" type="password" placeholder="Password" autocomplete="off" />
+      <p id="adminLoginErr" class="form-error" role="alert"></p>
+      <button class="btn-primary" type="submit"><span>UNLOCK</span></button>
+    </form>
+  </div>
+
+  <!-- ============ ADMIN PANEL ============ -->
+  <div id="adminPanel" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card glass wide">
+      <button class="modal-close" data-close aria-label="Close">✕</button>
+      <h2 id="adminTitle">🛡️ ADMIN PANEL</h2>
+
+      <div class="admin-actions">
+        <button id="aLock" class="a-btn">🔒 Lock chat</button>
+        <button id="aClearMsgs" class="a-btn danger">🧹 Clear chat</button>
+        <button id="aClearConf" class="a-btn danger">🕶️ Clear confessions</button>
+      </div>
+
+      <form id="aAnnounceForm" class="announce-form">
+        <input id="aAnnounce" class="text-input" maxlength="200" placeholder="📢 Send an announcement to everyone…" />
+        <button class="btn-primary small" type="submit"><span>Send</span></button>
+      </form>
+
+      <h3 class="side-title">USERS ONLINE <span id="aCount" class="count-badge">0</span></h3>
+      <ul id="aUsers" class="admin-list"></ul>
+
+      <h3 class="side-title">BANNED <span id="aBanCount" class="count-badge">0</span></h3>
+      <ul id="aBans" class="admin-list"></ul>
+      <p class="muted">Tip: hover any message (or confession) and press 🗑 to delete it. Bans are by device address and reset when the server restarts.</p>
+    </div>
+  </div>
+
+  <!-- ============ KICKED / BANNED SCREEN ============ -->
+  <div id="blockScreen" class="block-screen hidden">
+    <div class="block-card glass">
+      <svg class="about-ghost"><use href="#ghost"/></svg>
+      <h2 id="blockTitle"></h2>
+      <p id="blockText" class="muted"></p>
+      <button id="blockReload" class="btn-primary small"><span>Reload</span></button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

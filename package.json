@@ -1,0 +1,15 @@
+{
+  "name": "ghostchat",
+  "version": "1.0.0",
+  "description": "GhostChat - real-time LAN classroom chat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "keep-alive": "node keep-alive.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
